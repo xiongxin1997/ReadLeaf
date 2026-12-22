@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF 阅读器 · 叶读</title>
+  <link rel="icon" href="icons/48.png">
+  <link rel="stylesheet" href="reader.css">
+  <script src="selection.js" defer></script>
+  <script src="reader.js" type="module"></script>
+</head>
+<body>
+  <input id="file" type="file" accept=".pdf,application/pdf" hidden>
+  <header>
+    <div class="brand">
+      <img src="icons/48.png" width="29" height="29" alt="">
+      <strong>叶读</strong>
+      <span id="name">PDF 阅读器</span>
+    </div>
+    <nav id="toolbar" aria-label="PDF 工具栏" hidden>
+      <button id="prev" title="上一页" aria-label="上一页"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
+      <label class="page-number"><input id="number" inputmode="numeric" autocomplete="off" aria-label="页码" value="1" maxlength="6"> / <span id="count"></span></label>
+      <button id="next" title="下一页" aria-label="下一页"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <span class="split"></span>
+      <button id="minus" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button id="zoom" title="恢复到 100%">100%</button>
+      <button id="plus" title="放大" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+      <span class="split"></span>
+      <button id="fit" title="适合宽度" aria-label="适合宽度" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M3 4v16M21 4v16M6 12h12m-3-3 3 3-3 3M9 9l-3 3 3 3"/></svg>
+        <span>适宽</span>
+      </button>
+    </nav>
+    <div class="actions">
+      <button id="original" title="用原阅读器打开" hidden>用原阅读器打开</button>
+      <button id="open" title="打开文件" aria-label="打开文件" hidden>
+        <svg viewBox="0 0 24 24"><path d="M3 18V5a1 1 0 0 1 1-1h5l2 3h8a1 1 0 0 1 1 1v2M3 19l3-9h16l-3 9z"/></svg>
+        <span>打开文件</span>
+      </button>
+    </div>
+  </header>
+  <main id="welcome">
+    <section class="card">
+      <div class="paper" aria-hidden="true">
+        <svg viewBox="0 0 116 106" fill="none" stroke="none">
+          <rect x="22" y="15" width="61" height="79" rx="7" fill="#d8eee4" transform="rotate(-13 52 54)"/>
+          <rect x="37" y="10" width="62" height="82" rx="7" fill="#fff" stroke="#86b4a6" stroke-width="1.4" transform="rotate(7 68 51)"/>
+          <g transform="rotate(7 68 51)">
+            <path d="M49 26h23" stroke="#10624f" stroke-width="4"/>
+            <path d="M49 39h36M49 49h35M49 59h37M49 69h15" stroke="#bed9ce" stroke-width="2.6"/>
+            <rect x="60" y="44" width="28" height="10" rx="2" fill="#8ce1bc"/>
+            <path d="M63 49h21" stroke="#10624f" stroke-width="2.6"/>
+          </g>
+          <path d="m81 53 5 21 4-8 9-2z" fill="#10624f" stroke="white" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <h1>把 PDF 拖到这里</h1>
+      <p>阅读时选中英文单词，即可查看中文释义</p>
+      <button class="primary" id="choose">
+        <svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+        选择本地文件
+      </button>
+      <div class="or">或打开 PDF 链接</div>
+      <form>
+        <input id="url" type="url" aria-label="PDF 链接" placeholder="粘贴 PDF 网址" autocomplete="off" spellcheck="false" required>
+        <button type="submit">打开</button>
+      </form>
+      <p id="error" role="alert" hidden></p>
+      <small><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg>本地文件只在这台设备上读取</small>
+    </section>
+  </main>
+  <div id="loading" role="status" hidden>正在打开 PDF… <button id="cancel">取消</button></div>
+  <main id="viewer" aria-label="PDF 文档" tabindex="0" hidden></main>
+  <div id="drop" hidden>松开以打开 PDF</div>
+</body>
+</html>

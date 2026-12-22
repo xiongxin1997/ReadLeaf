@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>叶读 · 离线英汉划词</title>
+<link rel="stylesheet" href="popup.css">
+<script defer src="selection.js"></script>
+<script defer src="popup.js"></script>
+<header>
+  <img src="icons/128.png" width="38" height="38" alt="">
+  <h1>叶读</h1>
+  <span class="badge"><i></i>本地词典</span>
+</header>
+<main>
+  <label>
+    <span>选中即查<small>选中英文，自动显示中文释义</small></span>
+    <input type="checkbox" role="switch" id="enabled" checked>
+  </label>
+  <label>
+    <span>自动打开 PDF<small>用叶读阅读网页中的 PDF 文献</small></span>
+    <input type="checkbox" role="switch" id="autoPdf" checked>
+  </label>
+</main>
+<section>
+  <small id="hint">双击下方任一单词试试</small>
+  <p lang="en">Explore the <em>architecture</em> of language.</p>
+</section>
+<nav>
+<button id="manage">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 4h4v16H4zM12 4v16m3-15 4-1 3 15-4 1zM4 15h4"/>
+  </svg>
+  词库管理
+</button>
+<button id="reader">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 20V5a2 2 0 0 1 2-2h8l6 6v11a1 1 0 0 1-1 1H5zM14 3v6h6M8 13h8m-8 4h5"/>
+  </svg>
+  <span>PDF 阅读器</span>
+</button>
+</nav>
+<footer>已打开的网页请先刷新一次 · <a id="about" href="https://xiongxin1997.github.io/ReadLeaf/" target="_blank" rel="noopener noreferrer">关于叶读</a></footer>
+</html>

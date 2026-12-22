@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "叶读 · 离线英汉划词",
+  "version": "1.1.1",
+  "description": "免费开源的离线英汉查词。选中网页或 PDF 英文即显示中文，支持个人词条、专业词库和基础词库更新。",
+  "minimum_chrome_version": "140",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "叶读 · 离线划词与 PDF 阅读器",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png"
+    }
+  },
+  "options_page": "manage.html",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*",
+    "file:///*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*",
+        "file:///*"
+      ],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_start",
+      "js": [
+        "selection.js"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; worker-src 'self'; img-src 'self' blob: data:; frame-src 'none'; base-uri 'none'; form-action 'none'"
+  },
+  "homepage_url": "https://xiongxin1997.github.io/ReadLeaf/"
+}
