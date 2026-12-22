@@ -20,3 +20,7 @@ The ReadLeaf application code is licensed under the root LICENSE. Third-party co
 ## Documentation images
 
 The product screenshots show ReadLeaf with original demonstration text and sample PDFs.
+
+## Author support image
+
+The personal WeChat payment QR image in docs/assets/wechat-donation.png is provided by the project author for optional support of this project. The root code license does not extend to that payment image.
